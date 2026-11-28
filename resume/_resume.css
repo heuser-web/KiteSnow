@@ -1,0 +1,34 @@
+/* Shared resume styles. US Letter, one page. */
+@page { size: letter; margin: 0; }
+:root { --navy:#13294b; --sky:#2f6fa3; --ember:#c4501f; --ink:#16233a; --muted:#56637a; --line:#dfe4ec; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #e9edf2; }
+body { font-family: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink); font-size: 10.3pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 8.5in; min-height: 11in; margin: 0 auto; background: #fff; padding: .6in .65in .55in; position: relative; }
+.page::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: .16in; background: linear-gradient(var(--navy) 0 70%, var(--sky) 70% 92%, var(--ember) 92%); }
+@media print { html, body { background: #fff; } .page { margin: 0; } }
+
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: .4in; padding-bottom: .16in; border-bottom: 2px solid var(--navy); margin-bottom: .16in; }
+h1 { font-family: Archivo, Arial, sans-serif; font-weight: 800; font-stretch: 112%; font-size: 26pt; line-height: 1; color: var(--navy); margin: 0; letter-spacing: -.01em; }
+h1 span { color: var(--sky); }
+.role { margin: .07in 0 0; font-weight: 600; color: var(--muted); letter-spacing: .03em; }
+.contact { list-style: none; margin: 0; padding: 0; text-align: right; font-size: 9.4pt; color: var(--muted); }
+.contact li { margin: 0 0 1px; }
+
+section { margin-bottom: .15in; }
+h2 { font-family: Archivo, Arial, sans-serif; font-weight: 700; font-size: 10pt; letter-spacing: .16em; text-transform: uppercase; color: var(--navy); margin: 0 0 .07in; display: flex; align-items: center; gap: .1in; }
+h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+h3 { font-size: 10.6pt; margin: 0; color: var(--navy); font-weight: 700; }
+p { margin: 0 0 .05in; }
+.sub { color: var(--muted); font-style: italic; margin: 0; }
+.row { display: flex; justify-content: space-between; gap: .3in; margin-bottom: .07in; }
+.when { text-align: right; color: var(--muted); font-size: 9.4pt; white-space: nowrap; }
+ul { margin: .04in 0 .08in; padding-left: .18in; }
+li { margin-bottom: .025in; }
+li::marker { color: var(--ember); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: .35in; }
+.tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .05in; }
+.tags li { border: 1px solid var(--line); border-radius: 99px; padding: .015in .09in; font-size: 9pt; margin: 0; }
+
+/* Fill-in markers: impossible to miss on screen and in a draft PDF */
+.todo { background: #fff1b8; outline: 1px dashed #d9a400; color: #6b4e00; }

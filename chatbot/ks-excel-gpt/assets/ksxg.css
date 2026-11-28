@@ -1,0 +1,110 @@
+/* Excel GPT Assistant — floating launcher.
+   Deliberately different from the inline panel chatbot: this one lives in the
+   corner of every page it is placed on, so it is available while reading.
+   Self-contained variables so it survives whatever theme it lands in. */
+.ksxg{
+  --x-ink:#0E1726; --x-paper:#fff; --x-alt:#F4F6FA; --x-line:#E1E6EF;
+  --x-muted:#5B6879; --x-accent:#2F6FA3; --x-green:#1D7044;
+  --x-deep:#0E1726;   /* always dark: sits behind light text in both palettes */
+  --x-radius:16px;
+  position:fixed; right:clamp(12px,2.5vw,26px); bottom:clamp(12px,2.5vw,26px);
+  z-index:99998;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  .ksxg{ --x-ink:#E9EDF5; --x-paper:#141F31; --x-alt:#0F1928; --x-line:#25344B; --x-muted:#93A1B6; --x-deep:#070D18; }
+}
+.ksxg__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* launcher */
+.ksxg .ksxg__launch{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.72rem 1.15rem;border:0;border-radius:999px;cursor:pointer;
+  background:var(--x-green);color:#fff;font:inherit;font-size:.88rem;font-weight:600;
+  box-shadow:0 6px 22px -6px rgba(10,20,38,.45);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.ksxg .ksxg__launch:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(10,20,38,.55)}
+.ksxg__launch-icon{display:grid;place-items:center;width:20px;height:20px}
+.ksxg__launch-icon svg{width:20px;height:20px}
+.ksxg.is-open .ksxg__launch{display:none}
+@media (max-width:520px){ .ksxg__launch-label{display:none} .ksxg .ksxg__launch{padding:.85rem} }
+
+/* panel */
+.ksxg__panel{
+  width:min(94vw,420px);height:min(78vh,640px);height:min(78dvh,640px);
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--x-paper);color:var(--x-ink);
+  border:1px solid var(--x-line);border-radius:var(--x-radius);
+  box-shadow:0 24px 60px -20px rgba(10,20,38,.5);
+}
+.ksxg__panel[hidden]{display:none}
+.ksxg__head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;
+  padding:.95rem 1.1rem;background:var(--x-deep);color:#F7F5EF;
+}
+.ksxg__kicker{margin:0;font-size:.58rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--x-accent)}
+.ksxg__title{margin:.16rem 0 0;font-size:1.02rem;font-weight:600;color:#F7F5EF}
+.ksxg__tools{display:flex;align-items:center;gap:.35rem}
+.ksxg .ksxg__reset{margin:0;padding:.35rem .7rem;min-height:32px;border:1px solid rgba(247,245,239,.24);border-radius:999px;background:none;color:#F7F5EF;font:inherit;font-size:.72rem;cursor:pointer;white-space:nowrap}
+.ksxg .ksxg__reset:hover{border-color:var(--x-accent);color:var(--x-accent)}
+.ksxg .ksxg__close{width:36px;height:36px;margin:0;background:none;border:0;color:#F7F5EF;font-size:1.5rem;line-height:1;cursor:pointer;padding:0;opacity:.8}
+.ksxg .ksxg__close:hover{opacity:1}
+
+.ksxg__log{
+  position:relative;flex:1;min-height:120px;overflow-y:auto;overscroll-behavior:contain;padding:1rem;background:var(--x-alt);
+  display:flex;flex-direction:column;gap:.7rem;
+}
+.ksxg__msg{
+  max-width:92%;padding:.75rem .95rem;border-radius:13px;
+  font-size:.92rem;line-height:1.55;overflow-wrap:anywhere;
+}
+.ksxg__msg--bot{align-self:flex-start;background:var(--x-paper);border:1px solid var(--x-line);border-bottom-left-radius:4px}
+.ksxg__msg--me {align-self:flex-end;background:var(--x-green);color:#fff;border-bottom-right-radius:4px}
+.ksxg .ksxg__msg p{margin:0 0 .65em;font-size:inherit;line-height:inherit;color:inherit;max-width:none}
+.ksxg .ksxg__msg ul,.ksxg .ksxg__msg ol{margin:0 0 .65em;padding-left:1.2em}
+.ksxg .ksxg__msg li{margin:.2em 0;font-size:inherit;line-height:1.5;color:inherit}
+.ksxg .ksxg__msg > :last-child{margin-bottom:0}
+.ksxg .ksxg__msg a{color:inherit}
+.ksxg .ksxg__msg code{background:rgba(127,127,127,.18);color:inherit;padding:.08em .34em;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+.ksxg .xb-code{position:relative;margin:0 0 .75em;border:1px solid var(--x-line);border-radius:9px;background:var(--x-alt);overflow:hidden}
+.ksxg .xb-code pre{margin:0;padding:.65rem 4.4rem .65rem .8rem;background:none;border:0;white-space:pre-wrap;overflow-x:auto}
+.ksxg .ksxg__msg .xb-code code{background:none;padding:0;font-size:.86rem;line-height:1.5}
+.ksxg .xb-copy{position:absolute;top:.3rem;right:.3rem;margin:0;padding:.3rem .6rem;min-height:30px;border:1px solid var(--x-line);border-radius:7px;background:var(--x-paper);color:var(--x-ink);font:inherit;font-size:.72rem;cursor:pointer}
+.ksxg .xb-copy:hover{border-color:var(--x-accent)}
+.ksxg .ksxg__msg .xb-note{margin:.65em 0 0;padding-top:.55em;border-top:1px solid var(--x-line);font-size:.76rem;color:var(--x-muted)}
+.ksxg__typing{align-self:flex-start;display:flex;gap:4px;padding:.8rem .9rem;background:var(--x-paper);border:1px solid var(--x-line);border-radius:13px}
+.ksxg__typing i{width:6px;height:6px;border-radius:50%;background:var(--x-muted);animation:ksxg-b 1.3s infinite}
+.ksxg__typing i:nth-child(2){animation-delay:.18s}
+.ksxg__typing i:nth-child(3){animation-delay:.36s}
+@keyframes ksxg-b{0%,60%,100%{opacity:.28}30%{opacity:1}}
+
+.ksxg__chips{display:flex;gap:.4rem;overflow-x:auto;padding:.7rem 1rem 0;background:var(--x-paper);border-top:1px solid var(--x-line);scrollbar-width:none}
+.ksxg__chips::-webkit-scrollbar{display:none}
+.ksxg .ksxg__chip{flex:0 0 auto;max-width:78vw;margin:0;padding:.42rem .8rem;min-height:36px;border:1px solid var(--x-line);border-radius:999px;background:var(--x-alt);color:var(--x-ink);font:inherit;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.ksxg .ksxg__chip:hover{border-color:var(--x-accent)}
+.ksxg .ksxg__form{display:flex;align-items:flex-end;gap:.55rem;margin:0;padding:.7rem 1rem .8rem;background:var(--x-paper)}
+.ksxg .ksxg__input{
+  flex:1;width:auto;min-width:0;min-height:44px;max-height:132px;margin:0;padding:.62rem .95rem;border:1px solid var(--x-line);
+  border-radius:22px;background:var(--x-alt);color:var(--x-ink);font:inherit;font-size:1rem;line-height:1.35;resize:none;overflow-y:auto;
+}
+.ksxg .ksxg__input::placeholder{color:var(--x-muted);opacity:1}
+.ksxg .ksxg__input:focus{outline:none;border-color:var(--x-accent);box-shadow:0 0 0 3px rgba(201,162,39,.2)}
+.ksxg .ksxg__send{
+  width:44px;height:44px;min-width:44px;flex:0 0 44px;padding:0;margin:0;border:0;
+  border-radius:50%;cursor:pointer;background:var(--x-accent);color:#0E1726;
+  display:grid;place-items:center;
+}
+.ksxg .ksxg__send svg{width:17px;height:17px;display:block}
+.ksxg .ksxg__send[disabled]{opacity:.45;cursor:default}
+.ksxg__foot[hidden]{display:none}
+.ksxg .ksxg__foot{margin:0;padding:.6rem 1rem;background:var(--x-alt);border-top:1px solid var(--x-line);font-size:.76rem;text-align:center}
+.ksxg__foot a{color:var(--x-muted);text-decoration:none}
+.ksxg__foot a:hover{color:var(--x-accent)}
+
+@media (prefers-reduced-motion: reduce){
+  .ksxg .ksxg__launch,.ksxg__typing i{transition:none;animation:none}
+  .ksxg .ksxg__launch:hover{transform:none}
+}
+
+.ksxg button:focus-visible,.ksxg a:focus-visible,.ksxg__log:focus-visible{outline:2px solid var(--x-accent);outline-offset:2px}

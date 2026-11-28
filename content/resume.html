@@ -1,0 +1,30 @@
+<!-- RESUME — paste into a Custom HTML block on the "Resume" page.
+     Needs the PDF Embedder plugin. After you upload both PDFs (Media > Add New), replace each
+     ((MEDIA URL: ...)) with that file's URL. There are FOUR replacements: two shortcodes, two download links.
+     If a [pdf-embedder ...] line shows as plain text, split it out: put that line in its own Shortcode block
+     in the same position, so the order stays original -> AI-refined -> reflection.
+     The reflection must be YOUR words about prompts YOU ran. See resume/AI-RESUME-WORKFLOW.md. -->
+
+<p class="ks-lede">Two versions of my resume: my original, and a version I tailored for a specific role after asking AI where it could be stronger. Below them is what I learned from the process.</p>
+
+<p><span class="ks-badge">Original</span></p>
+<h2>My resume</h2>
+<div class="ks-embed">
+[pdf-embedder url="((MEDIA URL: kite-snow-resume.pdf))"]
+</div>
+<p class="ks-embed__bar"><span>General-purpose version.</span> <a href="((MEDIA URL: kite-snow-resume.pdf))" target="_blank" rel="noopener">Download PDF &darr;</a></p>
+
+<p><span class="ks-badge ks-badge--ai">AI-refined</span></p>
+<h2>Tailored for ((TARGET ROLE, e.g. Accounting Intern, Audit &amp; Tax))</h2>
+<div class="ks-embed">
+[pdf-embedder url="((MEDIA URL: kite-snow-resume-ai-refined.pdf))"]
+</div>
+<p class="ks-embed__bar"><span>Edited by me, using AI suggestions as a guide.</span> <a href="((MEDIA URL: kite-snow-resume-ai-refined.pdf))" target="_blank" rel="noopener">Download PDF &darr;</a></p>
+
+<section class="ks-reflection">
+  <h2>Prompt engineering reflection</h2>
+  <!-- 150 to 200 words total, in your own words. Delete these guide lines as you write. -->
+  <p><strong>The prompts I used.</strong> ((Which role you targeted, and the first prompt you sent. Quote it or paraphrase it. Then the follow-up prompts, and why you sent them.))</p>
+  <p><strong>What changed.</strong> ((Two or three concrete differences between the PDFs above: a bullet you reworded, skills you reordered, a section you moved. Also one suggestion you chose NOT to use, and why.))</p>
+  <p><strong>What I learned.</strong> ((What made a prompt work better: being specific about the role, asking for suggestions instead of a rewrite, giving it context. And what tailoring the same experience for a different audience taught you.))</p>
+</section>

@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  Kite Snow name logo — source for every PNG in this folder.
+  Render one variant with:
+    python3 build/render.py shot "file://$PWD/logo/_logo.html?v=full" logo/kite-snow-logo.png 1200 360 2 transparent
+  Variants: full, full-light, compact, compact-light, mark, mark-light, icon
+  Edit colours in :root and re-render. Fonts: Archivo (display), Inter (tagline).
+-->
+<html><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@500;600&display=block" rel="stylesheet">
+<style>
+:root{
+  --navy:#13294b; --ink:#0d1b2e; --sky:#4a90c8; --sky-2:#8cc0e6; --ember:#e2622b; --snow:#ffffff;
+}
+html,body{margin:0;background:transparent}
+body{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+body.fit{display:block}
+body.fit #out{display:inline-block;padding:6px}
+.lockup{display:flex;align-items:center;gap:.34em;font-size:100px}
+.mark{height:1.8em;width:auto;display:block}
+.words{display:flex;flex-direction:column;line-height:1}
+.name{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:112%;letter-spacing:.01em;color:var(--navy);text-transform:uppercase;white-space:nowrap}
+.name b{font-weight:800;color:var(--sky)}
+.tag{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:.17em;letter-spacing:.32em;text-transform:uppercase;color:#5a6678;margin-top:.62em;white-space:nowrap}
+.tag i{font-style:normal;color:var(--ember)}
+.light .name{color:var(--snow)} .light .name b{color:var(--sky-2)} .light .tag{color:#c9d3e0}
+.icon{width:100vw;height:100vh;border-radius:22%;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.icon .mark{height:74%}
+</style></head>
+<body>
+<div id="out"></div>
+<script>
+/* The kite: a classic diamond kite (cross spars, four facets) with a bowed tail.
+   The diamond doubles as a ball-field infield — six years behind the plate. */
+function mark(light){
+  var a = light ? '#8cc0e6' : '#4a90c8';   // sky facet
+  var b = light ? '#ffffff' : '#13294b';   // navy facet
+  var c = light ? '#c9e1f3' : '#2f6fa3';   // deep-sky facet
+  var d = light ? '#dbe6f1' : '#0d1b2e';   // ink facet
+  var spar = light ? '#13294b' : '#ffffff';
+  return '<svg class="mark" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+   + '<polygon points="50,4 50,46 12,46" fill="'+b+'"/>'
+   + '<polygon points="50,4 88,46 50,46" fill="'+a+'"/>'
+   + '<polygon points="12,46 50,46 50,112" fill="'+c+'"/>'
+   + '<polygon points="50,46 88,46 50,112" fill="'+d+'"/>'
+   + '<path d="M50 4 V112 M12 46 H88" stroke="'+spar+'" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>'
+   + '<path d="M50 112 C 42 121, 58 127, 50 135 S 43 144, 51 149" fill="none" stroke="#e2622b" stroke-width="3" stroke-linecap="round"/>'
+   + '<path d="M41 120 L50 124 L41 128 Z M59 120 L50 124 L59 128 Z" fill="#e2622b"/>'
+   + '<path d="M42 135 L50 138.5 L42 142 Z M58 135 L50 138.5 L58 142 Z" fill="#e2622b"/>'
+   + '</svg>';
+}
+var v = new URLSearchParams(location.search).get('v') || 'full';
+var light = /light/.test(v);
+var html;
+if (v === 'mark' || v === 'mark-light') html = mark(v === 'mark-light').replace('class="mark"','class="mark" style="height:94vh"');
+else if (v === 'icon') html = '<div class="icon">' + mark(true) + '</div>';
+else {
+  var tag = /full/.test(v) ? '<span class="tag">Accounting <i>&middot;</i> UNR <i>&middot;</i> Class of 2030</span>' : '';
+  html = '<div class="lockup' + (light ? ' light' : '') + '">' + mark(light)
+       + '<div class="words"><span class="name">Kite <b>Snow</b></span>' + tag + '</div></div>';
+}
+document.getElementById('out').innerHTML = html;
+if (new URLSearchParams(location.search).get('fit')) {
+  document.body.classList.add('fit');
+  document.fonts.ready.then(function(){
+    var r = document.getElementById('out').getBoundingClientRect();
+    document.documentElement.setAttribute('data-size', Math.ceil(r.width) + 'x' + Math.ceil(r.height));
+  });
+}
+</script>
+</body></html>

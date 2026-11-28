@@ -1,0 +1,4 @@
+<!doctype html><!-- Phone-width harness: headless Chrome will not go below 500px, so frame the page at 390px. -->
+<style>html,body{margin:0;background:#888}iframe{border:0;width:390px;display:block;background:#fff}</style>
+<iframe id="f"></iframe>
+<script>var q=new URLSearchParams(location.search);var f=document.getElementById('f');f.style.height=(q.get('h')||'2400')+'px';f.src=q.get('src');</script>
